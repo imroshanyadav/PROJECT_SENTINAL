@@ -44,51 +44,51 @@ interface Report {
 const reports: Report[] = [
   {
     id: 'RPT-001',
-    title: 'Weekly Infrastructure Health Report',
-    description: 'Comprehensive health analysis of all monitored infrastructure assets',
-    type: 'Health',
+    title: 'Bridge BR-0247 Inspection Report',
+    description: 'AI-generated structural inspection with annotated defects and repair cost estimate',
+    type: 'Inspection',
     format: 'PDF',
     status: 'completed',
     createdAt: 'Today, 9:00 AM',
-    size: '2.4 MB',
-    author: 'System',
+    size: '3.8 MB',
+    author: 'AI Engine',
   },
   {
     id: 'RPT-002',
-    title: 'Security Vulnerability Assessment',
-    description: 'AI-generated vulnerability scan results with prioritized remediation',
-    type: 'Security',
+    title: 'District 5 Risk Assessment',
+    description: 'Comprehensive risk ranking of all 340 assets with priority matrix',
+    type: 'Risk',
     format: 'PDF',
     status: 'completed',
     createdAt: 'Today, 8:30 AM',
-    size: '1.8 MB',
+    size: '5.2 MB',
     author: 'AI Engine',
   },
   {
     id: 'RPT-003',
-    title: 'Performance Analytics Summary',
-    description: '30-day performance trends, SLA compliance, and capacity planning data',
+    title: 'Weekly Defect Detection Summary',
+    description: 'All AI-detected defects across 10,247 assets with severity classification',
     type: 'Analytics',
     format: 'CSV',
     status: 'generating',
     createdAt: 'Today, 10:15 AM',
-    author: 'Sarah Chen',
+    author: 'Aarav Sharma',
   },
   {
     id: 'RPT-004',
-    title: 'Compliance Audit Report (SOC2)',
-    description: 'SOC2 Type II compliance status and gap analysis',
-    type: 'Compliance',
+    title: 'NH-48 Highway Corridor Report',
+    description: 'Pavement condition index, pothole mapping, and repair prioritization',
+    type: 'Inspection',
     format: 'PDF',
     status: 'completed',
     createdAt: 'Yesterday, 5:00 PM',
-    size: '5.1 MB',
-    author: 'Elena Volkov',
+    size: '12.4 MB',
+    author: 'AI Engine',
   },
   {
     id: 'RPT-005',
-    title: 'Monthly Cost Analysis',
-    description: 'Infrastructure cost breakdown by service, region, and team',
+    title: 'Monthly Cost Savings Analysis',
+    description: 'Predictive vs reactive maintenance cost comparison ($4.2M saved this month)',
     type: 'Finance',
     format: 'CSV',
     status: 'completed',
@@ -98,9 +98,9 @@ const reports: Report[] = [
   },
   {
     id: 'RPT-006',
-    title: 'Incident Response Summary',
-    description: 'All incidents from the past 7 days with RCA and resolution details',
-    type: 'Operations',
+    title: 'Railway Section 7 Corridor Scan',
+    description: 'Drone-based LiDAR and visual scan of 47km railway track',
+    type: 'Inspection',
     format: 'PDF',
     status: 'scheduled',
     createdAt: 'Tomorrow, 9:00 AM',
@@ -108,33 +108,29 @@ const reports: Report[] = [
   },
   {
     id: 'RPT-007',
-    title: 'Raw Metrics Export (JSON)',
-    description: 'Raw infrastructure metrics for custom analysis and dashboards',
+    title: 'Raw Sensor Data Export',
+    description: 'IoT sensor readings for custom analysis and external model validation',
     type: 'Data',
     format: 'JSON',
     status: 'failed',
     createdAt: '2 days ago',
-    author: 'Marcus Johnson',
+    author: 'Priya Patel',
   },
 ];
 
 const typeIcons: Record<string, React.ElementType> = {
-  Health: Activity,
-  Security: ShieldAlert,
+  Inspection: Activity,
+  Risk: ShieldAlert,
   Analytics: BarChart3,
-  Compliance: FileBarChart,
-  Finance: Globe,
-  Operations: FileText,
+  Finance: FileBarChart,
   Data: FileText,
 };
 
 const typeColors: Record<string, string> = {
-  Health: '#22C55E',
-  Security: '#EF4444',
+  Inspection: '#22C55E',
+  Risk: '#EF4444',
   Analytics: '#111111',
-  Compliance: '#F59E0B',
   Finance: '#14B8A6',
-  Operations: '#6B6B6B',
   Data: '#9CA3AF',
 };
 
@@ -153,9 +149,9 @@ const formatStyles: Record<ReportFormat, string> = {
 
 // Scheduled reports
 const scheduledReports = [
-  { name: 'Weekly Health Digest', schedule: 'Every Monday, 9:00 AM', lastRun: '2 days ago', nextRun: 'In 5 days' },
-  { name: 'Security Scan Report', schedule: 'Daily, 6:00 AM', lastRun: '4 hours ago', nextRun: 'In 20 hours' },
-  { name: 'Monthly Compliance Report', schedule: '1st of each month', lastRun: '28 days ago', nextRun: 'In 3 days' },
+  { name: 'Weekly Infrastructure Digest', schedule: 'Every Monday, 9:00 AM', lastRun: '2 days ago', nextRun: 'In 5 days' },
+  { name: 'Daily Defect Summary', schedule: 'Daily, 6:00 AM', lastRun: '4 hours ago', nextRun: 'In 20 hours' },
+  { name: 'Monthly Risk Ranking Report', schedule: '1st of each month', lastRun: '28 days ago', nextRun: 'In 3 days' },
 ];
 
 export function ReportsTab() {
@@ -169,9 +165,9 @@ export function ReportsTab() {
       {/* Quick Generate Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
-          { title: 'Generate Health Report', desc: 'Infrastructure health summary', icon: Activity, color: '#22C55E' },
-          { title: 'Generate Security Report', desc: 'Vulnerability & compliance scan', icon: ShieldAlert, color: '#EF4444' },
-          { title: 'Generate Performance Report', desc: 'SLA & performance metrics', icon: BarChart3, color: '#111111' },
+          { title: 'Generate Inspection Report', desc: 'AI-annotated defect report with costs', icon: Activity, color: '#22C55E' },
+          { title: 'Generate Risk Assessment', desc: 'Health scores & priority ranking', icon: ShieldAlert, color: '#EF4444' },
+          { title: 'Generate Analytics Report', desc: 'Model accuracy & cost savings', icon: BarChart3, color: '#111111' },
         ].map((item) => {
           const Icon = item.icon;
           return (

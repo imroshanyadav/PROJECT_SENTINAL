@@ -12,7 +12,7 @@ import { AnalyticsTab } from '@/components/dashboard/analytics-tab';
 import { ReportsTab } from '@/components/dashboard/reports-tab';
 import { SettingsTab } from '@/components/dashboard/settings-tab';
 
-const ALERT_COUNT = 23;
+const ALERT_COUNT = 11;
 
 const tabComponents: Record<TabId, React.ComponentType> = {
   overview: OverviewTab,

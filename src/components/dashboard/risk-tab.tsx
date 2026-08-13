@@ -36,79 +36,79 @@ const itemVariants = {
 
 // Risk score overview
 const riskOverview = {
-  overallScore: 72,
-  trend: '+5',
-  trendDirection: 'up' as const,
+  overallScore: 42,
+  trend: '+3.2',
+  trendDirection: 'down' as const,
   lastAssessment: '12 min ago',
-  aiConfidence: 94,
+  aiConfidence: 89,
 };
 
-// Radar chart data
+// Radar chart data - Health Score dimensions
 const radarData = [
-  { subject: 'Security', A: 78, fullMark: 100 },
-  { subject: 'Reliability', A: 85, fullMark: 100 },
-  { subject: 'Compliance', A: 62, fullMark: 100 },
-  { subject: 'Performance', A: 88, fullMark: 100 },
-  { subject: 'Scalability', A: 71, fullMark: 100 },
-  { subject: 'Disaster Recovery', A: 56, fullMark: 100 },
+  { subject: 'Visual Condition', A: 72, fullMark: 100 },
+  { subject: 'Sensor Anomalies', A: 58, fullMark: 100 },
+  { subject: 'Environmental', A: 45, fullMark: 100 },
+  { subject: 'Age & Material', A: 62, fullMark: 100 },
+  { subject: 'Maintenance History', A: 78, fullMark: 100 },
+  { subject: 'Traffic / Load', A: 55, fullMark: 100 },
 ];
 
 // Risk categories bar chart
 const riskCategories = [
-  { name: 'Vulnerabilities', score: 78, count: 23 },
-  { name: 'Config Drift', score: 65, count: 15 },
-  { name: 'Compliance', score: 52, count: 8 },
-  { name: 'Capacity', score: 41, count: 5 },
-  { name: 'Dependencies', score: 35, count: 12 },
-  { name: 'Access Control', score: 29, count: 3 },
+  { name: 'Structural Fatigue', score: 82, count: 34 },
+  { name: 'Corrosion', score: 68, count: 28 },
+  { name: 'Environmental Stress', score: 59, count: 45 },
+  { name: 'Material Degradation', score: 48, count: 19 },
+  { name: 'Overload Risk', score: 35, count: 12 },
+  { name: 'Foundation Issues', score: 22, count: 7 },
 ];
 
-// Top vulnerabilities
-const vulnerabilities = [
+// Top defects with AI remediation
+const defects = [
   {
-    id: 'CVE-2024-3891',
-    title: 'Apache Log4j2 Remote Code Execution',
+    id: 'BR-0247-P3',
+    title: 'Longitudinal crack on bridge support beam',
     severity: 'critical' as const,
-    cvss: 9.8,
-    affected: 12,
-    status: 'patching' as const,
-    aiRecommendation: 'Apply Apache Log4j 2.17.1 patch immediately. Temporary mitigation: Set system property log4j2.formatMsgNoLookups=true.',
+    healthScore: 28,
+    affected: 'Bridge BR-0247',
+    status: 'active' as const,
+    aiRecommendation: 'Immediate inspection required. Estimated repair cost: $12,000. Recommend load restriction until structural assessment is complete. U-Net model measures crack at 0.8m x 15mm width.',
   },
   {
-    id: 'CVE-2024-3094',
-    title: 'XZ Utils Backdoor',
+    id: 'RB-15-DECK',
+    title: 'Steel corrosion on railway bridge deck plates',
     severity: 'critical' as const,
-    cvss: 10.0,
-    affected: 5,
-    status: 'investigating' as const,
-    aiRecommendation: 'Downgrade xz-utils to version 5.4.x or earlier. Audit all build pipelines for compromised artifacts.',
+    healthScore: 35,
+    affected: 'Railway Bridge RB-15',
+    status: 'monitoring' as const,
+    aiRecommendation: 'Schedule protective coating renewal within 30 days. Multi-spectral analysis shows 15% section loss. Estimated repair: $85,000. Failure probability at 90-day horizon: 62%.',
   },
   {
-    id: 'CVE-2024-27198',
-    title: 'JetBrains TeamCity Auth Bypass',
+    id: 'NH48-POT',
+    title: 'Severe pothole cluster on national highway',
     severity: 'high' as const,
-    cvss: 9.8,
-    affected: 2,
-    status: 'patched' as const,
-    aiRecommendation: 'Upgrade to TeamCity 2023.11.4. Review access logs for signs of exploitation.',
+    healthScore: 52,
+    affected: 'NH-48 Km 120-125',
+    status: 'scheduled' as const,
+    aiRecommendation: 'Prioritize patching of 4 severe potholes (depth >8cm) within 48 hours. Monitor 8 moderate potholes for expansion. Estimated cost: $3,200 for emergency patch.',
   },
   {
-    id: 'CVE-2024-23897',
-    title: 'Jenkins CLI Arbitrary File Read',
+    id: 'RT-044-TRK',
+    title: 'Track geometry defect with gauge deviation',
     severity: 'high' as const,
-    cvss: 8.6,
-    affected: 1,
-    status: 'mitigated' as const,
-    aiRecommendation: 'Disable CLI access. Upgrade to Jenkins 2.442 and LTS 2.426.3.',
+    healthScore: 22,
+    affected: 'Railway RW-044',
+    status: 'active' as const,
+    aiRecommendation: 'Speed restriction to 40 km/h immediately. Tamping and leveling required within 72 hours. LiDAR data shows 8mm vertical irregularity. Safety risk to passenger services.',
   },
   {
-    id: 'CVE-2024-21626',
-    title: 'runc Container Escape',
-    severity: 'high' as const,
-    cvss: 8.6,
-    affected: 8,
-    status: 'patching' as const,
-    aiRecommendation: 'Update runc to v1.1.12+. Verify container runtime isolation on all Kubernetes nodes.',
+    id: 'DU-03-GATE',
+    title: 'Spillway gate bearing failure signature',
+    severity: 'medium' as const,
+    healthScore: 58,
+    affected: 'Dam DU-03',
+    status: 'monitoring' as const,
+    aiRecommendation: 'Increase vibration monitoring frequency to 5-min intervals. Plan gate inspection during next low-flow window. Thermal imaging shows bearing temp 32C above normal. Remaining useful life: ~6 months at current rate.',
   },
 ];
 
@@ -120,10 +120,10 @@ const sevStyles = {
 };
 
 const statusStyles = {
-  patching: 'bg-[#FFFBEB] text-[#F59E0B]',
-  investigating: 'bg-[#FEF2F2] text-[#EF4444]',
-  patched: 'bg-[#F0FDF4] text-[#22C55E]',
-  mitigated: 'bg-[#F0FDFA] text-[#14B8A6]',
+  active: 'bg-[#FEF2F2] text-[#EF4444]',
+  monitoring: 'bg-[#FFFBEB] text-[#F59E0B]',
+  scheduled: 'bg-[#F0FDFA] text-[#14B8A6]',
+  resolved: 'bg-[#F0FDF4] text-[#22C55E]',
 };
 
 const getBarColor = (score: number) => {
@@ -154,7 +154,7 @@ export function RiskTab() {
                 cy="60"
                 r="52"
                 fill="none"
-                stroke={riskOverview.overallScore >= 80 ? '#22C55E' : riskOverview.overallScore >= 60 ? '#F59E0B' : '#EF4444'}
+                stroke={riskOverview.overallScore >= 76 ? '#22C55E' : riskOverview.overallScore >= 51 ? '#F59E0B' : '#EF4444'}
                 strokeWidth="10"
                 strokeLinecap="round"
                 strokeDasharray={`${(riskOverview.overallScore / 100) * 327} 327`}
@@ -168,10 +168,10 @@ export function RiskTab() {
               <span className="text-[11px] text-[#9CA3AF] mt-1">/ 100</span>
             </div>
           </div>
-          <p className="text-[16px] font-semibold text-[#111111]">Overall Risk Score</p>
+          <p className="text-[16px] font-semibold text-[#111111]">Avg Infrastructure Health</p>
           <div className="flex items-center gap-1.5 mt-1.5">
-            <ShieldAlert className="w-3.5 h-3.5 text-[#F59E0B]" />
-            <span className="text-[12px] text-[#F59E0B] font-medium">Moderate Risk</span>
+            <ShieldAlert className="w-3.5 h-3.5 text-[#EF4444]" />
+            <span className="text-[12px] text-[#EF4444] font-medium">High Risk Zone</span>
           </div>
           <p className="text-[11px] text-[#9CA3AF] mt-2">Last assessment: {riskOverview.lastAssessment}</p>
         </motion.div>
@@ -183,7 +183,7 @@ export function RiskTab() {
         >
           <div className="flex items-center justify-between mb-2">
             <div>
-              <h3 className="text-[16px] font-semibold text-[#111111]">Risk Dimensions</h3>
+              <h3 className="text-[16px] font-semibold text-[#111111]">Health Score Dimensions</h3>
               <p className="text-[13px] text-[#9CA3AF]">Multi-factor risk analysis</p>
             </div>
             <Brain className="w-4 h-4 text-[#14B8A6]" />
@@ -191,7 +191,7 @@ export function RiskTab() {
           <ResponsiveContainer width="100%" height={260}>
             <RadarChart data={radarData}>
               <PolarGrid stroke="#E5E5E5" />
-              <PolarAngleAxis dataKey="subject" tick={{ fill: '#6B6B6B', fontSize: 11 }} />
+              <PolarAngleAxis dataKey="subject" tick={{ fill: '#6B6B6B', fontSize: 10 }} />
               <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: '#9CA3AF', fontSize: 9 }} />
               <Radar
                 name="Score"
@@ -211,33 +211,33 @@ export function RiskTab() {
             <div className="flex items-center gap-2 mb-3">
               <Brain className="w-4 h-4 text-[#14B8A6]" />
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
-                AI Analysis Confidence
+                AI Prediction Confidence
               </p>
             </div>
             <p className="text-[40px] font-bold leading-none">{riskOverview.aiConfidence}%</p>
             <p className="text-[12px] text-[#9CA3AF] mt-2">
-              Based on 2,847 data points analyzed in real-time
+              Based on 10,247 assets and 6 data sources analyzed in real-time
             </p>
           </div>
           <div className="bg-white border border-[#E5E5E5] rounded-2xl p-5 space-y-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
-              Quick Stats
+              Priority Summary
             </p>
             <div className="flex items-center justify-between">
-              <span className="text-[13px] text-[#6B6B6B]">Vulnerabilities Found</span>
+              <span className="text-[13px] text-[#6B6B6B]">Critical (Score 0-30)</span>
               <span className="text-[14px] font-bold text-[#EF4444]">23</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[13px] text-[#6B6B6B]">Patched (30d)</span>
-              <span className="text-[14px] font-bold text-[#22C55E]">147</span>
+              <span className="text-[13px] text-[#6B6B6B]">High (Score 31-50)</span>
+              <span className="text-[14px] font-bold text-[#F59E0B]">147</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[13px] text-[#6B6B6B]">Mean Time to Patch</span>
+              <span className="text-[13px] text-[#6B6B6B]">Medium (Score 51-75)</span>
               <span className="text-[14px] font-bold text-[#111111]">4.2 days</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[13px] text-[#6B6B6B]">Compliance Score</span>
-              <span className="text-[14px] font-bold text-[#F59E0B]">87%</span>
+              <span className="text-[13px] text-[#6B6B6B]">Low (Score 76-100)</span>
+              <span className="text-[14px] font-bold text-[#22C55E]">87%</span>
             </div>
           </div>
         </motion.div>
@@ -251,14 +251,14 @@ export function RiskTab() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="text-[16px] font-semibold text-[#111111]">Risk Categories</h3>
-            <p className="text-[13px] text-[#9CA3AF]">AI-identified risk areas ranked by score</p>
+            <p className="text-[13px] text-[#9CA3AF]">Infrastructure risk areas ranked by severity</p>
           </div>
         </div>
         <ResponsiveContainer width="100%" height={200}>
           <BarChart data={riskCategories} layout="vertical" barSize={16}>
             <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" horizontal={false} />
             <XAxis type="number" axisLine={false} tickLine={false} tick={{ fill: '#9CA3AF', fontSize: 11 }} domain={[0, 100]} />
-            <YAxis type="category" dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B6B6B', fontSize: 12 }} width={110} />
+            <YAxis type="category" dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#6B6B6B', fontSize: 12 }} width={130} />
             <Tooltip contentStyle={{ backgroundColor: '#fff', border: '1px solid #E5E5E5', borderRadius: '12px', fontSize: '12px' }} />
             <Bar dataKey="score" name="Risk Score" radius={[0, 6, 6, 0]}>
               {riskCategories.map((entry, index) => (
@@ -269,7 +269,7 @@ export function RiskTab() {
         </ResponsiveContainer>
       </motion.div>
 
-      {/* Vulnerability Table */}
+      {/* Defect Table with AI Remediation */}
       <motion.div
         variants={itemVariants}
         className="bg-white border border-[#E5E5E5] rounded-2xl p-5"
@@ -277,10 +277,10 @@ export function RiskTab() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="text-[16px] font-semibold text-[#111111]">
-              Top Vulnerabilities
+              Top AI-Flagged Defects
             </h3>
             <p className="text-[13px] text-[#9CA3AF]">
-              AI-prioritized vulnerabilities with remediation guidance
+              Prioritized by health score with AI remediation recommendations
             </p>
           </div>
           <Button variant="outline" size="sm" className="h-9 rounded-lg border-[#E5E5E5] text-[12px] gap-1.5">
@@ -289,38 +289,38 @@ export function RiskTab() {
           </Button>
         </div>
         <div className="space-y-3">
-          {vulnerabilities.map((vuln) => (
+          {defects.map((defect) => (
             <div
-              key={vuln.id}
+              key={defect.id}
               className="border border-[#F5F5F0] rounded-xl p-4 hover:bg-[#FAFAF8] transition-colors group"
             >
               <div className="flex items-start justify-between gap-4 mb-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-[12px] font-mono font-semibold text-[#111111]">{vuln.id}</span>
-                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${sevStyles[vuln.severity]}`}>
-                    {vuln.severity.toUpperCase()}
+                  <span className="text-[12px] font-mono font-semibold text-[#111111]">{defect.id}</span>
+                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${sevStyles[defect.severity]}`}>
+                    {defect.severity.toUpperCase()}
                   </span>
-                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${statusStyles[vuln.status]}`}>
-                    {vuln.status.charAt(0).toUpperCase() + vuln.status.slice(1)}
+                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${statusStyles[defect.status]}`}>
+                    {defect.status.charAt(0).toUpperCase() + defect.status.slice(1)}
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[11px] text-[#9CA3AF]">CVSS</span>
-                  <span className={`text-[14px] font-bold ${vuln.cvss >= 9 ? 'text-[#EF4444]' : 'text-[#F59E0B]'}`}>
-                    {vuln.cvss}
+                  <span className="text-[11px] text-[#9CA3AF]">Health</span>
+                  <span className={`text-[14px] font-bold ${defect.healthScore <= 30 ? 'text-[#EF4444]' : defect.healthScore <= 50 ? 'text-[#F59E0B]' : 'text-[#22C55E]'}`}>
+                    {defect.healthScore}
                   </span>
                 </div>
               </div>
-              <h4 className="text-[14px] font-semibold text-[#111111] mb-1.5">{vuln.title}</h4>
+              <h4 className="text-[14px] font-semibold text-[#111111] mb-1.5">{defect.title}</h4>
               <div className="flex items-start gap-2 bg-[#F5F5F0] rounded-lg p-3">
                 <Brain className="w-3.5 h-3.5 text-[#14B8A6] mt-0.5 shrink-0" />
                 <div>
                   <p className="text-[11px] font-semibold text-[#14B8A6] mb-0.5">AI RECOMMENDATION</p>
-                  <p className="text-[12px] text-[#6B6B6B] leading-relaxed">{vuln.aiRecommendation}</p>
+                  <p className="text-[12px] text-[#6B6B6B] leading-relaxed">{defect.aiRecommendation}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3 mt-2">
-                <span className="text-[11px] text-[#9CA3AF]">{vuln.affected} assets affected</span>
+                <span className="text-[11px] text-[#9CA3AF]">Asset: {defect.affected}</span>
               </div>
             </div>
           ))}

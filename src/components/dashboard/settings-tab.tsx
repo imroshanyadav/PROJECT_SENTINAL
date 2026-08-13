@@ -91,11 +91,11 @@ export function SettingsTab() {
         <div className="space-y-4">
           <div className="flex items-center gap-4 mb-4">
             <div className="w-16 h-16 bg-black rounded-2xl flex items-center justify-center text-white text-[20px] font-bold">
-              AK
+              NV
             </div>
             <div>
-              <p className="text-[16px] font-semibold text-[#111111]">Alex Khoury</p>
-              <p className="text-[13px] text-[#9CA3AF]">Infrastructure Platform Admin</p>
+              <p className="text-[16px] font-semibold text-[#111111]">Neuraya Team</p>
+              <p className="text-[13px] text-[#9CA3AF]">Project Sentinel Admin</p>
               <Button variant="outline" size="sm" className="h-8 mt-2 text-[11px] rounded-lg border-[#E5E5E5]">
                 Change Avatar
               </Button>
@@ -105,19 +105,19 @@ export function SettingsTab() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <Label className="text-[12px] font-medium text-[#6B6B6B]">First Name</Label>
-              <Input defaultValue="Alex" className="mt-1.5 h-10 bg-[#F5F5F0] border-transparent focus:border-[#E5E5E5] focus:bg-white rounded-lg text-[13px]" />
+              <Input defaultValue="Neuraya" className="mt-1.5 h-10 bg-[#F5F5F0] border-transparent focus:border-[#E5E5E5] focus:bg-white rounded-lg text-[13px]" />
             </div>
             <div>
-              <Label className="text-[12px] font-medium text-[#6B6B6B]">Last Name</Label>
-              <Input defaultValue="Khoury" className="mt-1.5 h-10 bg-[#F5F5F0] border-transparent focus:border-[#E5E5E5] focus:bg-white rounded-lg text-[13px]" />
+              <Label className="text-[12px] font-medium text-[#6B6B6B]">Team</Label>
+              <Input defaultValue="Neuraya" className="mt-1.5 h-10 bg-[#F5F5F0] border-transparent focus:border-[#E5E5E5] focus:bg-white rounded-lg text-[13px]" />
             </div>
             <div>
               <Label className="text-[12px] font-medium text-[#6B6B6B]">Email</Label>
-              <Input defaultValue="alex.khoury@sentinel.io" className="mt-1.5 h-10 bg-[#F5F5F0] border-transparent focus:border-[#E5E5E5] focus:bg-white rounded-lg text-[13px]" />
+              <Input defaultValue="team@neuraya.io" className="mt-1.5 h-10 bg-[#F5F5F0] border-transparent focus:border-[#E5E5E5] focus:bg-white rounded-lg text-[13px]" />
             </div>
             <div>
-              <Label className="text-[12px] font-medium text-[#6B6B6B]">Role</Label>
-              <Input defaultValue="Admin" disabled className="mt-1.5 h-10 bg-[#F5F5F0] border-transparent rounded-lg text-[13px] text-[#9CA3AF]" />
+              <Label className="text-[12px] font-medium text-[#6B6B6B]">Institution</Label>
+              <Input defaultValue="Jc Bose University of Science & Technology YMCA" disabled className="mt-1.5 h-10 bg-[#F5F5F0] border-transparent rounded-lg text-[13px] text-[#9CA3AF]" />
             </div>
           </div>
           <div className="flex justify-end pt-2">
@@ -132,21 +132,21 @@ export function SettingsTab() {
       {/* Notification Settings */}
       <SettingsSection title="Notifications" icon={Bell}>
         <div className="space-y-1">
-          <ToggleSetting label="Email Notifications" description="Receive critical alerts and reports via email" defaultEnabled={true} />
-          <ToggleSetting label="Push Notifications" description="Browser push notifications for real-time alerts" defaultEnabled={true} />
-          <ToggleSetting label="SMS Alerts" description="Text message alerts for critical incidents only" defaultEnabled={false} />
-          <ToggleSetting label="Slack Integration" description="Post alerts to #infrastructure-alerts channel" defaultEnabled={true} />
-          <ToggleSetting label="Daily Digest" description="Receive a daily summary email at 8:00 AM" defaultEnabled={true} />
-          <ToggleSetting label="Weekly Report" description="Automated weekly infrastructure report every Monday" defaultEnabled={true} />
+          <ToggleSetting label="Critical Defect Alerts" description="Immediate notification when critical defects are detected" defaultEnabled={true} />
+          <ToggleSetting label="Risk Score Changes" description="Alert when any asset health score drops below 30" defaultEnabled={true} />
+          <ToggleSetting label="Weather Warnings" description="Alert when assets are in forecasted flood/storm zones" defaultEnabled={true} />
+          <ToggleSetting label="Scan Completion" description="Notify when drone/satellite scans finish processing" defaultEnabled={false} />
+          <ToggleSetting label="Daily Digest" description="Receive a daily summary of all detections at 8:00 AM" defaultEnabled={true} />
+          <ToggleSetting label="Weekly Priority List" description="Automated weekly prioritized inspection list" defaultEnabled={true} />
         </div>
       </SettingsSection>
 
       {/* Security Settings */}
       <SettingsSection title="Security" icon={Shield}>
         <div className="space-y-4">
-          <ToggleSetting label="Two-Factor Authentication" description="Require 2FA for all admin accounts" defaultEnabled={true} />
+          <ToggleSetting label="Two-Factor Authentication" description="Require 2FA for all admin and engineer accounts" defaultEnabled={true} />
           <ToggleSetting label="Session Timeout" description="Auto-logout after 30 minutes of inactivity" defaultEnabled={true} />
-          <ToggleSetting label="IP Allowlist" description="Restrict access to approved IP ranges" defaultEnabled={false} />
+          <ToggleSetting label="Audit Trail" description="Log all asset inspections and report downloads" defaultEnabled={true} />
           <Separator className="bg-[#E5E5E5]" />
           <div className="flex items-center justify-between">
             <div>
@@ -204,9 +204,9 @@ export function SettingsTab() {
               </Select>
             </div>
           </div>
-          <ToggleSetting label="AI Auto-Remediation" description="Allow AI to automatically fix common infrastructure issues" defaultEnabled={false} />
-          <ToggleSetting label="Predictive Alerts" description="Enable AI-powered predictive alerting before issues occur" defaultEnabled={true} />
-          <ToggleSetting label="Anomaly Detection" description="ML-based anomaly detection for traffic and performance metrics" defaultEnabled={true} />
+          <ToggleSetting label="CV Auto-Annotation" description="Automatically annotate defects on uploaded images" defaultEnabled={true} />
+          <ToggleSetting label="Predictive Failure Alerts" description="Alert when failure probability exceeds threshold" defaultEnabled={true} />
+          <ToggleSetting label="Sensor Anomaly Detection" description="Autoencoder-based real-time sensor outlier detection" defaultEnabled={true} />
         </div>
       </SettingsSection>
 
@@ -214,11 +214,11 @@ export function SettingsTab() {
       <SettingsSection title="Integrations" icon={Webhook}>
         <div className="space-y-3">
           {[
-            { name: 'Slack', description: 'Connected to #infrastructure-alerts', status: 'connected' as const },
-            { name: 'PagerDuty', description: 'Critical incidents forwarded to on-call', status: 'connected' as const },
-            { name: 'Jira', description: 'Auto-create tickets for high-severity alerts', status: 'connected' as const },
-            { name: 'Datadog', description: 'Metrics and monitoring integration', status: 'disconnected' as const },
-            { name: 'GitHub', description: 'Infrastructure as Code tracking', status: 'disconnected' as const },
+            { name: 'ISRO Satellite Feed', description: 'SAR + Optical imagery for bridge and road monitoring', status: 'connected' as const },
+            { name: 'Weather API', description: 'Rainfall, temperature, humidity, wind forecast data', status: 'connected' as const },
+            { name: 'Drone Service', description: 'Automated drone survey scheduling and data ingestion', status: 'connected' as const },
+            { name: 'GIS Platform', description: 'Spatial analysis and digital twin mapping', status: 'disconnected' as const },
+            { name: 'Public Complaint Portal', description: 'Crowdsourced infrastructure issue reports', status: 'connected' as const },
           ].map((integration) => (
             <div key={integration.name} className="flex items-center justify-between p-3 border border-[#F5F5F0] rounded-xl hover:bg-[#FAFAF8] transition-colors">
               <div className="flex items-center gap-3">

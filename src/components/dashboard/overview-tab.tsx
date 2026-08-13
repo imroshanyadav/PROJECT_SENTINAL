@@ -18,9 +18,9 @@ import {
 import {
   ArrowUpRight,
   ArrowDownRight,
-  Activity,
-  Server,
-  ShieldCheck,
+  HeartPulse,
+  Building2,
+  ShieldAlert,
   AlertTriangle,
   Clock,
   CheckCircle2,
@@ -44,130 +44,130 @@ const itemVariants = {
 // KPI Card data
 const kpiCards = [
   {
-    label: 'Infrastructure Health',
-    value: '98.2%',
-    change: '+1.4%',
+    label: 'Avg Health Score',
+    value: '67.4',
+    change: '+2.1',
     trend: 'up' as const,
-    icon: Activity,
-    color: '#22C55E',
-    bgColor: 'bg-[#F0FDF4]',
-  },
-  {
-    label: 'Active Assets',
-    value: '2,847',
-    change: '+126',
-    trend: 'up' as const,
-    icon: Server,
+    icon: HeartPulse,
     color: '#14B8A6',
     bgColor: 'bg-[#F0FDFA]',
   },
   {
-    label: 'Security Score',
-    value: '94',
-    change: '-2',
-    trend: 'down' as const,
-    icon: ShieldCheck,
+    label: 'Assets Monitored',
+    value: '10,247',
+    change: '+318',
+    trend: 'up' as const,
+    icon: Building2,
     color: '#111111',
     bgColor: 'bg-[#F5F5F0]',
   },
   {
-    label: 'Open Incidents',
-    value: '7',
-    change: '-3',
+    label: 'Predicted Failures (30d)',
+    value: '23',
+    change: '-5',
     trend: 'up' as const,
     icon: AlertTriangle,
     color: '#EF4444',
     bgColor: 'bg-[#FEF2F2]',
   },
+  {
+    label: 'Critical Alerts',
+    value: '11',
+    change: '+3',
+    trend: 'down' as const,
+    icon: ShieldAlert,
+    color: '#F59E0B',
+    bgColor: 'bg-[#FFFBEB]',
+  },
 ];
 
-// Area chart data - System Performance
+// Area chart data - Multi-source data fusion over 24h
 const performanceData = [
-  { time: '00:00', cpu: 45, memory: 62, network: 38 },
-  { time: '03:00', cpu: 38, memory: 58, network: 32 },
-  { time: '06:00', cpu: 52, memory: 65, network: 45 },
-  { time: '09:00', cpu: 78, memory: 72, network: 68 },
-  { time: '12:00', cpu: 85, memory: 78, network: 72 },
-  { time: '15:00', cpu: 72, memory: 74, network: 65 },
-  { time: '18:00', cpu: 65, memory: 70, network: 58 },
-  { time: '21:00', cpu: 48, memory: 64, network: 42 },
+  { time: '00:00', sensors: 32, environmental: 18, failure: 12 },
+  { time: '03:00', sensors: 28, environmental: 22, failure: 10 },
+  { time: '06:00', sensors: 45, environmental: 35, failure: 18 },
+  { time: '09:00', sensors: 68, environmental: 42, failure: 28 },
+  { time: '12:00', sensors: 82, environmental: 55, failure: 35 },
+  { time: '15:00', sensors: 75, environmental: 48, failure: 30 },
+  { time: '18:00', sensors: 58, environmental: 38, failure: 22 },
+  { time: '21:00', sensors: 40, environmental: 25, failure: 15 },
 ];
 
-// Bar chart data - Alert distribution
+// Bar chart data - Defect detection by day
 const alertDistribution = [
-  { name: 'Mon', critical: 2, warning: 5, info: 12 },
-  { name: 'Tue', critical: 1, warning: 8, info: 15 },
-  { name: 'Wed', critical: 4, warning: 3, info: 9 },
-  { name: 'Thu', critical: 0, warning: 6, info: 11 },
-  { name: 'Fri', critical: 3, warning: 4, info: 14 },
-  { name: 'Sat', critical: 1, warning: 2, info: 7 },
-  { name: 'Sun', critical: 0, warning: 1, info: 5 },
+  { name: 'Mon', critical: 3, warning: 8, info: 18 },
+  { name: 'Tue', critical: 1, warning: 12, info: 22 },
+  { name: 'Wed', critical: 5, warning: 6, info: 14 },
+  { name: 'Thu', critical: 2, warning: 9, info: 16 },
+  { name: 'Fri', critical: 4, warning: 7, info: 20 },
+  { name: 'Sat', critical: 1, warning: 3, info: 9 },
+  { name: 'Sun', critical: 0, warning: 2, info: 6 },
 ];
 
-// Pie chart data - Asset Distribution
+// Pie chart data - Asset Distribution by type
 const assetDistribution = [
-  { name: 'Servers', value: 842, color: '#111111' },
-  { name: 'Network', value: 634, color: '#14B8A6' },
-  { name: 'Storage', value: 521, color: '#F59E0B' },
-  { name: 'Security', value: 389, color: '#9CA3AF' },
-  { name: 'Other', value: 461, color: '#E5E5E5' },
+  { name: 'Bridges', value: 2840, color: '#111111' },
+  { name: 'Roads', value: 3520, color: '#14B8A6' },
+  { name: 'Railways', value: 1847, color: '#F59E0B' },
+  { name: 'Dams', value: 892, color: '#EF4444' },
+  { name: 'Power Grid', value: 1148, color: '#9CA3AF' },
 ];
 
 // Activity Feed
 const activityFeed = [
   {
     time: '2 min ago',
-    title: 'Auto-scaling triggered',
-    description: 'Added 3 instances to web-cluster-prod',
-    status: 'success' as const,
+    title: 'Crack detected on Bridge BR-0247',
+    description: 'U-Net model identified 0.8m longitudinal crack on support beam',
+    status: 'danger' as const,
   },
   {
     time: '8 min ago',
-    title: 'Security patch deployed',
-    description: 'CVE-2024-3891 patched on 12 servers',
-    status: 'success' as const,
+    title: 'Drone scan completed - Highway NH-48',
+    description: 'Processed 2,847 images, detected 12 new potholes',
+    status: 'warning' as const,
   },
   {
     time: '15 min ago',
-    title: 'High CPU utilization detected',
-    description: 'db-primary-01 CPU at 92% for 5 minutes',
+    title: 'Risk score updated - Railway Tunnel RT-09',
+    description: 'Health score dropped from 72 to 58 due to sensor anomalies',
     status: 'warning' as const,
   },
   {
     time: '23 min ago',
-    title: 'Backup completed',
-    description: 'Full backup of data-center-alpha completed',
+    title: 'Satellite imagery ingested - District 5',
+    description: 'SAR + Optical data for 340 bridge assets processed',
     status: 'success' as const,
   },
   {
     time: '31 min ago',
-    title: 'Certificate expiry warning',
-    description: 'api.sentinel.io cert expires in 14 days',
+    title: 'Weather alert: Heavy rainfall forecast',
+    description: '78 assets in flood-prone zones flagged for priority review',
     status: 'danger' as const,
   },
   {
     time: '45 min ago',
-    title: 'Network latency spike',
-    description: 'East region latency increased to 45ms',
-    status: 'warning' as const,
+    title: 'Inspection report auto-generated',
+    description: 'AI report for Bridge BR-1183 delivered to engineering team',
+    status: 'success' as const,
   },
 ];
 
 // Recent Alerts
 const recentAlerts = [
-  { severity: 'critical' as const, title: 'Database connection pool exhausted', source: 'db-primary-01', time: '3 min ago' },
-  { severity: 'critical' as const, title: 'SSL certificate verification failed', source: 'api-gateway-02', time: '12 min ago' },
-  { severity: 'warning' as const, title: 'Disk usage exceeds 85%', source: 'storage-node-05', time: '18 min ago' },
-  { severity: 'warning' as const, title: 'Memory pressure detected', source: 'app-server-03', time: '25 min ago' },
-  { severity: 'info' as const, title: 'Scheduled maintenance window', source: 'system', time: '1 hr ago' },
+  { severity: 'critical' as const, title: 'Structural deformation detected - Bridge BR-0247', source: 'Satellite SAR', time: '3 min ago' },
+  { severity: 'critical' as const, title: 'Corrosion progression exceeding threshold - Railway Bridge RB-15', source: 'IoT Sensors', time: '12 min ago' },
+  { severity: 'warning' as const, title: 'Pothole cluster formation - NH-48 Km 120-125', source: 'Drone CV', time: '18 min ago' },
+  { severity: 'warning' as const, title: 'Vibration anomaly on Dam DU-03 spillway gate', source: 'Tilt Sensor', time: '25 min ago' },
+  { severity: 'info' as const, title: 'Scheduled drone survey - Railway corridor Section 7', source: 'System', time: '1 hr ago' },
 ];
 
 // Top Risks
 const topRisks = [
-  { name: 'Unpatched vulnerabilities', score: 78, level: 'High' },
-  { name: 'Configuration drift', score: 65, level: 'Medium' },
-  { name: 'Compliance gaps (SOC2)', score: 52, level: 'Medium' },
-  { name: 'Single points of failure', score: 41, level: 'Low' },
+  { name: 'Bridge structural fatigue', score: 82, level: 'High' },
+  { name: 'Road surface deterioration', score: 71, level: 'High' },
+  { name: 'Railway track geometry defects', score: 58, level: 'Medium' },
+  { name: 'Dam seepage & material degradation', score: 45, level: 'Low' },
 ];
 
 const statusIcon = {
@@ -222,9 +222,12 @@ export function OverviewTab() {
                 </div>
                 <div
                   className={`flex items-center gap-0.5 text-[12px] font-semibold ${
-                    kpi.trend === 'up' ? 'text-[#22C55E]' : 'text-[#EF4444]'
-                  } ${kpi.label === 'Open Incidents' && kpi.trend === 'up' ? 'text-[#22C55E]' : ''}
-                `}
+                    kpi.label === 'Critical Alerts' && kpi.trend === 'down'
+                      ? 'text-[#22C55E]'
+                      : kpi.trend === 'up'
+                        ? 'text-[#22C55E]'
+                        : 'text-[#EF4444]'
+                  }`}
                 >
                   {kpi.trend === 'up' ? (
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -245,21 +248,21 @@ export function OverviewTab() {
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Performance Chart - 2 columns */}
+        {/* Data Fusion Chart - 2 columns */}
         <motion.div
           variants={itemVariants}
           className="lg:col-span-2 bg-white border border-[#E5E5E5] rounded-2xl p-5"
         >
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 className="text-[16px] font-semibold text-[#111111]">System Performance</h3>
-              <p className="text-[13px] text-[#9CA3AF]">Resource utilization over 24h</p>
+              <h3 className="text-[16px] font-semibold text-[#111111]">Data Fusion Activity</h3>
+              <p className="text-[13px] text-[#9CA3AF]">Multi-source monitoring signals over 24h</p>
             </div>
             <div className="flex items-center gap-4">
               {[
-                { label: 'CPU', color: '#111111' },
-                { label: 'Memory', color: '#14B8A6' },
-                { label: 'Network', color: '#F59E0B' },
+                { label: 'IoT Sensors', color: '#111111' },
+                { label: 'Environmental', color: '#14B8A6' },
+                { label: 'Failure Prob.', color: '#F59E0B' },
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-1.5">
                   <div className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }} />
@@ -301,24 +304,24 @@ export function OverviewTab() {
               <Tooltip content={<CustomTooltip />} />
               <Area
                 type="monotone"
-                dataKey="cpu"
-                name="CPU"
+                dataKey="sensors"
+                name="IoT Sensors"
                 stroke="#111111"
                 strokeWidth={2}
                 fill="url(#cpuGrad)"
               />
               <Area
                 type="monotone"
-                dataKey="memory"
-                name="Memory"
+                dataKey="environmental"
+                name="Environmental"
                 stroke="#14B8A6"
                 strokeWidth={2}
                 fill="url(#memGrad)"
               />
               <Area
                 type="monotone"
-                dataKey="network"
-                name="Network"
+                dataKey="failure"
+                name="Failure Prob."
                 stroke="#F59E0B"
                 strokeWidth={2}
                 fill="url(#netGrad)"
@@ -334,7 +337,7 @@ export function OverviewTab() {
         >
           <div className="mb-4">
             <h3 className="text-[16px] font-semibold text-[#111111]">Asset Distribution</h3>
-            <p className="text-[13px] text-[#9CA3AF]">2,847 total assets monitored</p>
+            <p className="text-[13px] text-[#9CA3AF]">10,247 total assets monitored</p>
           </div>
           <ResponsiveContainer width="100%" height={180}>
             <PieChart>
@@ -361,23 +364,23 @@ export function OverviewTab() {
                   <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
                   <span className="text-[12px] text-[#6B6B6B]">{item.name}</span>
                 </div>
-                <span className="text-[12px] font-semibold text-[#111111]">{item.value}</span>
+                <span className="text-[12px] font-semibold text-[#111111]">{item.value.toLocaleString()}</span>
               </div>
             ))}
           </div>
         </motion.div>
       </div>
 
-      {/* Second Row: Alert Distribution + Activity + Top Risks */}
+      {/* Second Row: Defect Detection + Activity + Top Risks */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Alert Distribution Bar Chart */}
+        {/* Defect Detection Bar Chart */}
         <motion.div
           variants={itemVariants}
           className="bg-white border border-[#E5E5E5] rounded-2xl p-5"
         >
           <div className="mb-4">
-            <h3 className="text-[16px] font-semibold text-[#111111]">Alert Distribution</h3>
-            <p className="text-[13px] text-[#9CA3AF]">Weekly alert breakdown</p>
+            <h3 className="text-[16px] font-semibold text-[#111111]">Defect Detections</h3>
+            <p className="text-[13px] text-[#9CA3AF]">Weekly AI-detected defects</p>
           </div>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={alertDistribution} barGap={2}>
@@ -411,8 +414,8 @@ export function OverviewTab() {
         >
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-[16px] font-semibold text-[#111111]">Activity Feed</h3>
-              <p className="text-[13px] text-[#9CA3AF]">Latest system events</p>
+              <h3 className="text-[16px] font-semibold text-[#111111]">Monitoring Activity</h3>
+              <p className="text-[13px] text-[#9CA3AF]">Latest AI detection events</p>
             </div>
             <button className="text-[12px] font-medium text-[#111111] hover:underline cursor-pointer">
               View all
@@ -451,8 +454,8 @@ export function OverviewTab() {
         >
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-[16px] font-semibold text-[#111111]">Top Risks</h3>
-              <p className="text-[13px] text-[#9CA3AF]">AI-identified risk factors</p>
+              <h3 className="text-[16px] font-semibold text-[#111111]">Top Infrastructure Risks</h3>
+              <p className="text-[13px] text-[#9CA3AF]">AI-predicted risk factors</p>
             </div>
             <Zap className="w-4 h-4 text-[#F59E0B]" />
           </div>
@@ -503,8 +506,8 @@ export function OverviewTab() {
       >
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-[16px] font-semibold text-[#111111]">Recent Alerts</h3>
-            <p className="text-[13px] text-[#9CA3AF]">Latest system alerts requiring attention</p>
+            <h3 className="text-[16px] font-semibold text-[#111111]">Recent Detections</h3>
+            <p className="text-[13px] text-[#9CA3AF]">Latest AI-flagged infrastructure issues</p>
           </div>
           <button className="text-[12px] font-medium text-[#111111] hover:underline cursor-pointer">
             View all alerts
@@ -518,10 +521,10 @@ export function OverviewTab() {
                   Severity
                 </th>
                 <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF] pb-3 pr-4">
-                  Alert
+                  Detection
                 </th>
                 <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF] pb-3 pr-4">
-                  Source
+                  Data Source
                 </th>
                 <th className="text-left text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF] pb-3">
                   Time

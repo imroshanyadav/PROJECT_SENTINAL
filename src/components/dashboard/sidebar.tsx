@@ -11,9 +11,9 @@ import {
   Settings,
   ChevronDown,
   Users,
-  Monitor,
-  Server,
-  Radio,
+  Route,
+  TrainFront,
+  Droplets,
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
@@ -45,15 +45,16 @@ const navItems: { id: TabId; label: string; icon: React.ElementType; badge?: num
 ];
 
 const projects = [
-  { name: 'Data Center Alpha', status: 'healthy' as const, icon: Server },
-  { name: 'Network Hub East', status: 'warning' as const, icon: Radio },
-  { name: 'Cloud Region West', status: 'healthy' as const, icon: Monitor },
+  { name: 'Bridges & Flyovers', status: 'warning' as const, icon: Building2 },
+  { name: 'Roads & Highways', status: 'healthy' as const, icon: Route },
+  { name: 'Railways & Tunnels', status: 'healthy' as const, icon: TrainFront },
+  { name: 'Dams & Utilities', status: 'healthy' as const, icon: Droplets },
 ];
 
 const teamMembers = [
-  { name: 'Sarah Chen', role: 'DevOps Lead', initials: 'SC', color: 'bg-black text-white' },
-  { name: 'Marcus Johnson', role: 'SRE Engineer', initials: 'MJ', color: 'bg-[#14B8A6] text-white' },
-  { name: 'Elena Volkov', role: 'Security Analyst', initials: 'EV', color: 'bg-[#F59E0B] text-white' },
+  { name: 'Aarav Sharma', role: 'ML Engineer', initials: 'AS', color: 'bg-black text-white' },
+  { name: 'Priya Patel', role: 'CV Specialist', initials: 'PP', color: 'bg-[#14B8A6] text-white' },
+  { name: 'Rahul Verma', role: 'Structural Engineer', initials: 'RV', color: 'bg-[#F59E0B] text-white' },
 ];
 
 export function Sidebar({ activeTab, onTabChange, alertCount }: SidebarProps) {
@@ -119,7 +120,7 @@ export function Sidebar({ activeTab, onTabChange, alertCount }: SidebarProps) {
         <Separator className="bg-[#E5E5E5]" />
         <div className="pt-4 pb-2 px-3">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
-            Monitored Projects
+            Monitored Infrastructure
           </p>
         </div>
         <ScrollArea className="max-h-[140px]">
