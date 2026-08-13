@@ -28,9 +28,10 @@ const tabDescriptions: Record<TabId, string> = {
 interface HeaderProps {
   activeTab: TabId;
   alertCount: number;
+  onUploadClick: () => void;
 }
 
-export function Header({ activeTab, alertCount }: HeaderProps) {
+export function Header({ activeTab, alertCount, onUploadClick }: HeaderProps) {
   return (
     <header className="h-[72px] min-h-[72px] border-b border-[#E5E5E5] bg-white/80 backdrop-blur-sm flex items-center justify-between px-6">
       <div className="flex items-center gap-4 flex-1 min-w-0">
@@ -61,7 +62,7 @@ export function Header({ activeTab, alertCount }: HeaderProps) {
         </Button>
 
         {/* Primary CTA */}
-        <Button className="h-10 px-5 bg-black hover:bg-[#333333] text-white rounded-full text-[13px] font-semibold gap-2 shadow-sm">
+        <Button onClick={onUploadClick} className="h-10 px-5 bg-black hover:bg-[#333333] text-white rounded-full text-[13px] font-semibold gap-2 shadow-sm">
           <Plus className="w-4 h-4" />
           Upload Image
         </Button>

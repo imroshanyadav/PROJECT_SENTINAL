@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Sidebar, type TabId } from '@/components/dashboard/sidebar';
 import { Header, PageHeader } from '@/components/dashboard/header';
@@ -11,6 +11,7 @@ import { RiskTab } from '@/components/dashboard/risk-tab';
 import { AnalyticsTab } from '@/components/dashboard/analytics-tab';
 import { ReportsTab } from '@/components/dashboard/reports-tab';
 import { SettingsTab } from '@/components/dashboard/settings-tab';
+import { ImageAnalysisModal } from '@/components/dashboard/image-analysis-modal';
 
 const ALERT_COUNT = 11;
 
@@ -32,8 +33,17 @@ const pageVariants = {
 
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
+  const [uploadModalOpen, setUploadModalOpen] = useState(false);
 
   const ActiveTabComponent = tabComponents[activeTab];
+
+  const handleUploadClick = useCallback(() => {
+    setUploadModalOpen(true);
+  }, []);
+
+  const handleUploadClose = useCallback(() => {
+    setUploadModalOpen(false);
+  }, []);
 
   return (
     <div className="min-h-screen flex items-start justify-center p-4 sm:p-6 lg:p-8">
@@ -48,7 +58,7 @@ export default function DashboardPage() {
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col min-w-0">
           {/* Header */}
-          <Header activeTab={activeTab} alertCount={ALERT_COUNT} />
+          <Header activeTab={activeTab} alertCount={ALERT_COUNT} onUploadClick={handleUploadClick} />
 
           {/* Scrollable Content */}
           <main className="flex-1 overflow-y-auto custom-scrollbar">
@@ -69,6 +79,9 @@ export default function DashboardPage() {
           </main>
         </div>
       </div>
+
+      {/* Image Analysis Modal */}
+      <ImageAnalysisModal open={uploadModalOpen} onClose={handleUploadClose} />
     </div>
   );
 }
